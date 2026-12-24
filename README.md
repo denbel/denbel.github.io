@@ -15,3 +15,9 @@ This is the personal academic website of Prof. Dr. Denis Belomestny. It runs on 
 - Disable JavaScript and confirm the navigation and complete bibliography remain accessible.
 
 The DM Sans and Lora font files are distributed under their respective SIL Open Font Licenses in `fonts/`.
+
+## Publishing design changes
+
+Edit `css/main.css` or `site.js`, then run `python3 _tools/version_assets.py`. Commit the source, the new content-named files and the updated HTML together. Keep the previous release files available while browsers may still have the older HTML. A bibliography-only change does not require this step.
+
+The canonical homepage is https://denbel.github.io/. After installation, `home-navigation.js` asks the browser to revalidate normal visits to `/` and `/index.html`. The worker passes through all other paths, including project sites. It does not store a separate cache or refresh open tabs. Browsers without service worker support use normal HTTP caching. Previously cached HTML must expire or be revisited before it can receive this behavior.

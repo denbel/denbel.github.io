@@ -94,3 +94,16 @@ if (form) {
     details.appendChild(copy);
   }, true);
 }
+
+// Local previews need an explicit file. On GitHub Pages all Home links use /.
+if (window.location?.protocol === 'file:') {
+  document.querySelectorAll('a[href="./"]').forEach(a => a.href = 'index.html');
+}
+
+// This site's worker revalidates only the two homepage paths. No polling,
+// query strings, redirects, separate response caches or forced page reloads.
+if (window.location?.origin === 'https://denbel.github.io' && 'serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/home-navigation.js').catch(() => {
+    // When workers are disabled the site still uses normal HTTP caching.
+  });
+}
